@@ -47,5 +47,8 @@
   },
   "engines": {
     "node": ">=20.0"
+  },
+  "resolutions": {
+    "image-size": "2.1.0"
   }
 }
