@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunknase_appetitlich_kucharka)?globalThis.webpackChunknase_appetitlich_kucharka:globalThis.webpackChunknase_appetitlich_kucharka=[]).push([[9858],{5516(a){a.exports=JSON.parse('{"name":"docusaurus-plugin-content-blog","id":"default"}')}}]);

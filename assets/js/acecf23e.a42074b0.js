@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunknase_appetitlich_kucharka)?globalThis.webpackChunknase_appetitlich_kucharka:globalThis.webpackChunknase_appetitlich_kucharka=[]).push([[1903],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/nase-appetitlich-kucharka/blog","blogTitle":"Blog","authorsListPath":"/nase-appetitlich-kucharka/blog/authors"}')}}]);
