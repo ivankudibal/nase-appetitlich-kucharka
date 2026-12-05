@@ -11,7 +11,11 @@ const config = {
   url: 'https://ivankudibal.github.io',
   baseUrl: '/nase-appetitlich-kucharka/',
   onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   favicon: 'img/favicon.ico',
   trailingSlash: true,
 
