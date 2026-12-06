@@ -32,6 +32,19 @@ yarn build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+### Smoke tests
+
+After a production build, one command serves `build/` and checks the site:
+
+```sh
+yarn build
+yarn test:smoke
+```
+
+`yarn test:smoke` starts a local server on `127.0.0.1`, runs the fetch-based suite in `test/smoke.test.js`, and shuts the server down. The suite checks the homepage, every recipe page derived from `docs/recepty` (and listed in `build/sitemap.xml`), a made-up path that should show the Czech Not Found page, and a few wrong URLs. It uses Node's built-in `node --test` and global `fetch`, with no extra dependencies. Node 20 or newer is required.
+
+`node --test test/*.test.js` runs the repository checks without starting a server. The HTTP smoke checks run only when `yarn test:smoke` sets `SMOKE_BASE_URL`.
+
 ### Deployment
 
 Using SSH:

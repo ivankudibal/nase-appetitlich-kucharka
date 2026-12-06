@@ -12,7 +12,8 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test:smoke": "node scripts/smoke.js"
   },
   "dependencies": {
     "@cmfcmf/docusaurus-search-local": "^1.1.0",
