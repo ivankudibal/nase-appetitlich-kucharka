@@ -51,15 +51,30 @@ test('yarn.lock: all installed @docusaurus/* packages resolve to one 3.10.x vers
   );
 });
 
-test('package.json engines.node requires >=20 (Docusaurus 3.10 needs Node >=20)', () => {
+test('package.json engines.node requires >=22.0 (Docusaurus 3.10 needs Node >=20)', () => {
+  assert.equal(
+    pkg.engines.node,
+    '>=22.0',
+    `engines.node is "${pkg.engines.node}", expected ">=22.0"`,
+  );
   const major = parseInt(bare(pkg.engines.node), 10);
-  assert.ok(major >= 20, `engines.node is "${pkg.engines.node}"`);
+  assert.ok(major >= 22, `engines.node is "${pkg.engines.node}"`);
 });
 
 for (const wf of ['.github/workflows/test-deploy.yml', '.github/workflows/deploy.yml']) {
-  test(`${wf} uses Node >=20`, () => {
-    const m = read(wf).match(/node-version:\s*['"]?(\d+)/);
-    assert.ok(m, `no node-version in ${wf}`);
-    assert.ok(Number(m[1]) >= 20, `${wf} uses node-version ${m[1]}`);
+  test(`${wf} installs Node 22 from .nvmrc`, () => {
+    const src = read(wf);
+    const m = src.match(/^\s*node-version-file:\s*['"]?(\.nvmrc)['"]?\s*$/m);
+    assert.ok(m, `no node-version-file: .nvmrc in ${wf}`);
+    assert.equal(
+      read(m[1]).trim(),
+      'lts/jod',
+      `${wf} should install Node 22 via .nvmrc (lts/jod)`,
+    );
+    assert.doesNotMatch(
+      src,
+      /^\s*node-version:\s*['"]?\d+/m,
+      `${wf} still hard-codes node-version`,
+    );
   });
 }
